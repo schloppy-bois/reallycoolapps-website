@@ -1,0 +1,43 @@
+---
+// /<app>/: one app on its own — its screens, facts, App Store link and support pages.
+import AppSheet from "../../components/AppSheet.astro";
+import Footer from "../../components/Footer.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { apps } from "../../data/apps.ts";
+import Base from "../../layouts/Base.astro";
+
+export function getStaticPaths() {
+	return apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
+}
+
+const { app } = Astro.props;
+---
+
+<Base title={`${app.name} · Really Cool Apps`} description={`${app.name}: ${app.tagline}`} skipTo={`#${app.slug}`} skipLabel="Skip to the app">
+	<div class="page">
+		<SiteHeader />
+		<main class="wrap">
+			<AppSheet app={app} />
+		</main>
+	</div>
+	<Footer />
+</Base>
+
+<style>
+	.page {
+		background:
+			radial-gradient(60% 22rem at 8% 0%, #e7e3ff 0%, transparent 70%),
+			radial-gradient(50% 20rem at 92% 0%, #dcecfb 0%, transparent 70%),
+			var(--paper);
+	}
+	:global([data-theme="dark"]) .page {
+		background:
+			url("/bg/stars.png") center top / max(100%, 1600px) auto no-repeat,
+			linear-gradient(180deg, #070a14 0%, #0c1130 14rem, var(--paper) 30rem);
+	}
+	.wrap {
+		max-width: 80rem;
+		margin: 0 auto;
+		padding: clamp(2rem, 1rem + 3vw, 3.5rem) var(--edge) 0;
+	}
+</style>

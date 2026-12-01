@@ -1,0 +1,38 @@
+---
+import AppSheet from "../components/AppSheet.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+import { apps } from "../data/apps.ts";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+	title="Really Cool Apps"
+	description="Small iPhone apps that mind their own business: Pedometer Pro, Groom Room, Health from Home and HabitFlow. Support and privacy for each one."
+>
+	<Hero />
+	<main id="apps" class="closer" aria-labelledby="closer-title">
+		<h2 id="closer-title">A closer look</h2>
+		<div class="sheets">
+			{apps.map((app) => <AppSheet app={app} />)}
+		</div>
+	</main>
+	<Footer />
+</Base>
+
+<style>
+	.closer {
+		max-width: 80rem;
+		margin: var(--space-6) auto 0;
+		padding: 0 var(--edge);
+		scroll-margin-top: 1.5rem;
+	}
+	.closer h2 {
+		font-size: var(--step-2);
+	}
+	.sheets {
+		display: grid;
+		gap: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+		margin-top: var(--space-3);
+	}
+</style>

@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "pedometer-pro",
+    "page": "support",
+    "title": "Pedometer Pro support",
+    "source": "smallpotatoes-collab/pedometer-pro-support@82e7d36 index.html",
+    "changes": []
+  },
+  {
+    "slug": "pedometer-pro",
+    "page": "privacy",
+    "title": "Privacy Policy",
+    "source": "smallpotatoes-collab/pedometer-pro-support@82e7d36 privacy.html",
+    "changes": [
+      "\"This support website\": GitHub Pages hosting sentences replaced with Vercel equivalents"
+    ]
+  },
+  {
+    "slug": "habitflow",
+    "page": "support",
+    "title": "HabitFlow support",
+    "source": "smallpotatoes-collab/habitflow-support@be608af support.html",
+    "changes": [
+      "Page heading \"A little help to keep going.\" shown as \"HabitFlow support\""
+    ]
+  },
+  {
+    "slug": "habitflow",
+    "page": "privacy",
+    "title": "Privacy policy",
+    "source": "smallpotatoes-collab/habitflow-support@be608af privacy.html",
+    "changes": [
+      "\"Support messages and this website\": GitHub Pages hosting paragraph replaced with Vercel equivalent"
+    ]
+  },
+  {
+    "slug": "groom-room",
+    "page": "support",
+    "title": "Support",
+    "source": "fhc-apps/fhc-apps.github.io@237c910 groom-room/support/index.html",
+    "changes": []
+  },
+  {
+    "slug": "groom-room",
+    "page": "privacy",
+    "title": "Privacy Policy",
+    "source": "fhc-apps/fhc-apps.github.io@237c910 groom-room/privacy/index.html",
+    "changes": []
+  },
+  {
+    "slug": "health-from-home",
+    "page": "support",
+    "title": "Support",
+    "source": "fhc-apps/fhc-apps.github.io@237c910 health-from-home/support/index.html",
+    "changes": []
+  },
+  {
+    "slug": "health-from-home",
+    "page": "privacy",
+    "title": "Privacy Policy",
+    "source": "fhc-apps/fhc-apps.github.io@237c910 health-from-home/privacy/index.html",
+    "changes": []
+  },
+  {
+    "slug": "health-from-home",
+    "page": "terms",
+    "title": "Terms of Use",
+    "source": "fhc-apps/fhc-apps.github.io@237c910 health-from-home/terms/index.html",
+    "changes": []
+  }
+]

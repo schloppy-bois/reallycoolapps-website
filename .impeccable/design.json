@@ -1,0 +1,772 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T21:06:27.722012+00:00",
+  "title": "Design System: Really Cool Apps",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f7f7fa",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#151922",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3f4249",
+          "#5d616b",
+          "#7e828d",
+          "#a1a5ad",
+          "#c7c9cf",
+          "#edeef1"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#464c5a",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3e424b",
+          "#5c616e",
+          "#7c8290",
+          "#a0a5b0",
+          "#c6c9d0",
+          "#edeef2"
+        ]
+      },
+      "studio-accent": {
+        "role": "primary",
+        "displayName": "Studio Cobalt",
+        "canonical": "#2f4fc4",
+        "tonalRamp": [
+          "#050a1b",
+          "#14214b",
+          "#253b82",
+          "#3857bd",
+          "#567ae4",
+          "#83a2f2",
+          "#b2c8fe",
+          "#e3eeff"
+        ]
+      },
+      "studio-deep": {
+        "role": "primary",
+        "displayName": "Studio Navy",
+        "canonical": "#1b2c6c",
+        "tonalRamp": [
+          "#070b15",
+          "#1b243d",
+          "#31406a",
+          "#495e9a",
+          "#6880bf",
+          "#91a4d5",
+          "#bbc9ea",
+          "#e8eefe"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#0d1129",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22242f",
+          "#3c4153",
+          "#59607a",
+          "#7a819d",
+          "#9ea4ba",
+          "#c4c9d7",
+          "#eceef5"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#eef0f7",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#5f6166",
+          "#808288",
+          "#a4a5a9",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "night-ink-soft": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#a9aec2",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252b",
+          "#3f414c",
+          "#5d6070",
+          "#7d8292",
+          "#a1a4b1",
+          "#c6c9d2",
+          "#edeef2"
+        ]
+      },
+      "night-accent": {
+        "role": "primary",
+        "displayName": "Periwinkle",
+        "canonical": "#8fa2ff",
+        "tonalRamp": [
+          "#080a17",
+          "#1c2241",
+          "#343d71",
+          "#4d5aa5",
+          "#6c7cca",
+          "#93a1de",
+          "#bdc7f0",
+          "#e8eeff"
+        ]
+      },
+      "dawn-lavender": {
+        "role": "tertiary",
+        "displayName": "Dawn Lavender",
+        "canonical": "#e4dfff",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#25232e",
+          "#423f50",
+          "#625d76",
+          "#837e98",
+          "#a5a2b6",
+          "#c9c7d5",
+          "#eeedf4"
+        ]
+      },
+      "dawn-sky": {
+        "role": "tertiary",
+        "displayName": "Dawn Sky",
+        "canonical": "#d6ecff",
+        "tonalRamp": [
+          "#090c0e",
+          "#1f262c",
+          "#38444e",
+          "#536472",
+          "#738594",
+          "#99a7b3",
+          "#c1cad2",
+          "#ebeff3"
+        ]
+      },
+      "dawn-peach": {
+        "role": "tertiary",
+        "displayName": "Dawn Peach",
+        "canonical": "#ffe6d6",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2b231e",
+          "#4c3f37",
+          "#705d51",
+          "#927e71",
+          "#b1a298",
+          "#d1c7c0",
+          "#f2edea"
+        ]
+      },
+      "dawn-mint": {
+        "role": "tertiary",
+        "displayName": "Dawn Mint",
+        "canonical": "#dcf3e6",
+        "tonalRamp": [
+          "#090c0a",
+          "#202723",
+          "#39453f",
+          "#55665c",
+          "#75877d",
+          "#9ba9a1",
+          "#c2ccc6",
+          "#ebf0ed"
+        ]
+      },
+      "night-sky-top": {
+        "role": "tertiary",
+        "displayName": "Night Sky Top",
+        "canonical": "#070a14",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3f424a",
+          "#5d616d",
+          "#7d828f",
+          "#a1a5af",
+          "#c6c9d0",
+          "#edeef2"
+        ]
+      },
+      "night-sky-mid": {
+        "role": "tertiary",
+        "displayName": "Night Sky Mid",
+        "canonical": "#0c1130",
+        "tonalRamp": [
+          "#090b10",
+          "#212432",
+          "#3a4158",
+          "#565f81",
+          "#7781a4",
+          "#9ca4bf",
+          "#c3c8db",
+          "#ebeef7"
+        ]
+      },
+      "night-bloom": {
+        "role": "tertiary",
+        "displayName": "Violet Bloom",
+        "canonical": "#7c70ff",
+        "tonalRamp": [
+          "#09081c",
+          "#211c4e",
+          "#3b3286",
+          "#574ac3",
+          "#766eea",
+          "#9999f7",
+          "#c0c3ff",
+          "#eaecff"
+        ]
+      },
+      "night-sheet-base": {
+        "role": "neutral",
+        "displayName": "Night Sheet Base",
+        "canonical": "#0e1222",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252c",
+          "#3e414e",
+          "#5b6172",
+          "#7c8295",
+          "#a0a5b3",
+          "#c6c9d3",
+          "#edeef3"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Board",
+        "canonical": "#151922",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3f4249",
+          "#5d616b",
+          "#7e828d",
+          "#a1a5ad",
+          "#c7c9cf",
+          "#edeef1"
+        ]
+      },
+      "night-board": {
+        "role": "neutral",
+        "displayName": "Night Board",
+        "canonical": "#05070f",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3f4249",
+          "#5d616b",
+          "#7e828d",
+          "#a2a5ad",
+          "#c7c9cf",
+          "#edeef1"
+        ]
+      },
+      "board-paper": {
+        "role": "neutral",
+        "displayName": "Board Paper",
+        "canonical": "#f4f5f1",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#424240",
+          "#61625f",
+          "#82837f",
+          "#a5a5a3",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "bezel": {
+        "role": "neutral",
+        "displayName": "Bezel Black",
+        "canonical": "#0b0c10",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#606166",
+          "#818287",
+          "#a4a5a9",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "bezel-rim": {
+        "role": "neutral",
+        "displayName": "Bezel Rim",
+        "canonical": "#4a4e58",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232529",
+          "#3f4248",
+          "#5d616a",
+          "#7e828c",
+          "#a2a5ac",
+          "#c7c9ce",
+          "#edeef1"
+        ]
+      },
+      "pedometer-accent": {
+        "role": "secondary",
+        "displayName": "Pacer Blue",
+        "canonical": "#2347d6",
+        "tonalRamp": [
+          "#040a1e",
+          "#0f2052",
+          "#1e388e",
+          "#2d52ce",
+          "#4b77f6",
+          "#7aa1ff",
+          "#acc8ff",
+          "#e1efff"
+        ]
+      },
+      "pedometer-deep": {
+        "role": "secondary",
+        "displayName": "Midnight Blue",
+        "canonical": "#142a7a",
+        "tonalRamp": [
+          "#060b17",
+          "#182342",
+          "#2b3f72",
+          "#415da6",
+          "#607fcc",
+          "#8ba4df",
+          "#b7c9f1",
+          "#e6efff"
+        ]
+      },
+      "pedometer-tint": {
+        "role": "secondary",
+        "displayName": "Ice Blue",
+        "canonical": "#e4e9fb",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3f424b",
+          "#5d616e",
+          "#7e8290",
+          "#a1a5b0",
+          "#c7c9d0",
+          "#edeef2"
+        ]
+      },
+      "pedometer-card": {
+        "role": "secondary",
+        "displayName": "Pacer Blue (card)",
+        "canonical": "#2347d6",
+        "tonalRamp": [
+          "#040a1e",
+          "#0f2052",
+          "#1e388e",
+          "#2d52ce",
+          "#4b77f6",
+          "#7aa1ff",
+          "#acc8ff",
+          "#e1efff"
+        ]
+      },
+      "groom-accent": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "canonical": "#4d7a5c",
+        "tonalRamp": [
+          "#070d09",
+          "#19291f",
+          "#2e4937",
+          "#456c52",
+          "#658d72",
+          "#90ae99",
+          "#bbcfc1",
+          "#e8f1ea"
+        ]
+      },
+      "groom-deep": {
+        "role": "secondary",
+        "displayName": "Pine",
+        "canonical": "#2f5240",
+        "tonalRamp": [
+          "#080d0a",
+          "#1c2821",
+          "#32483c",
+          "#4a6959",
+          "#6b8b79",
+          "#94ac9e",
+          "#becec4",
+          "#e9f1ec"
+        ]
+      },
+      "groom-tint": {
+        "role": "secondary",
+        "displayName": "Mist Green",
+        "canonical": "#e3ece5",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232624",
+          "#3f4340",
+          "#5c635e",
+          "#7d847f",
+          "#a1a7a2",
+          "#c6cac7",
+          "#edefed"
+        ]
+      },
+      "groom-card": {
+        "role": "secondary",
+        "displayName": "Fern",
+        "canonical": "#5e8b6d",
+        "tonalRamp": [
+          "#070d09",
+          "#1a291f",
+          "#2f4937",
+          "#456b52",
+          "#668d73",
+          "#90ae99",
+          "#bbcfc1",
+          "#e8f1ea"
+        ]
+      },
+      "health-accent": {
+        "role": "secondary",
+        "displayName": "Iris",
+        "canonical": "#5b43d6",
+        "tonalRamp": [
+          "#09081c",
+          "#211b4f",
+          "#3b3188",
+          "#5847c6",
+          "#776cee",
+          "#9a98fa",
+          "#c0c2ff",
+          "#eaecff"
+        ]
+      },
+      "health-deep": {
+        "role": "secondary",
+        "displayName": "Indigo",
+        "canonical": "#3a2a8c",
+        "tonalRamp": [
+          "#0a0918",
+          "#211f44",
+          "#3c3875",
+          "#5953ab",
+          "#7975d1",
+          "#9c9de3",
+          "#c3c4f4",
+          "#ebecff"
+        ]
+      },
+      "health-tint": {
+        "role": "secondary",
+        "displayName": "Lilac",
+        "canonical": "#ebe7fc",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#25242b",
+          "#42404b",
+          "#625f6e",
+          "#838090",
+          "#a5a3b0",
+          "#c9c8d0",
+          "#eeeef2"
+        ]
+      },
+      "health-card": {
+        "role": "secondary",
+        "displayName": "Lavender",
+        "canonical": "#7058e3",
+        "tonalRamp": [
+          "#0a081b",
+          "#231c4c",
+          "#3f3184",
+          "#5d48c0",
+          "#7c6ce6",
+          "#9e98f4",
+          "#c4c2ff",
+          "#ebebff"
+        ]
+      },
+      "habitflow-accent": {
+        "role": "secondary",
+        "displayName": "Clover",
+        "canonical": "#16804f",
+        "tonalRamp": [
+          "#040e07",
+          "#0b2c1b",
+          "#134e31",
+          "#1c7348",
+          "#449568",
+          "#7bb491",
+          "#afd4bc",
+          "#e2f4e8"
+        ]
+      },
+      "habitflow-deep": {
+        "role": "secondary",
+        "displayName": "Forest",
+        "canonical": "#0f5e3a",
+        "tonalRamp": [
+          "#050e08",
+          "#122b1d",
+          "#224c35",
+          "#326f4e",
+          "#55926f",
+          "#85b196",
+          "#b4d2bf",
+          "#e5f3ea"
+        ]
+      },
+      "habitflow-tint": {
+        "role": "secondary",
+        "displayName": "Mint Wash",
+        "canonical": "#e1f1e8",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#212624",
+          "#3c4440",
+          "#58655e",
+          "#79867f",
+          "#9ea8a2",
+          "#c4cbc7",
+          "#ecefed"
+        ]
+      },
+      "habitflow-card": {
+        "role": "secondary",
+        "displayName": "Leaf",
+        "canonical": "#1e8a58",
+        "tonalRamp": [
+          "#030e07",
+          "#092d1b",
+          "#104e31",
+          "#157348",
+          "#419669",
+          "#79b591",
+          "#aed4bc",
+          "#e2f4e8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero pitch only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and app names in sheets."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "App taglines, footer contact line; 750 for footer app names."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "The wordmark beside the logo."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Nav links, chip names, facts, support links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chip App Store line and the sample-data note."
+      }
+    },
+    "themes": {
+      "dawn": {
+        "media": "[data-theme=light]",
+        "hero": "radial-gradient(55% 70% at 8% 0%, #e4dfff 0%, transparent 62%), radial-gradient(45% 60% at 92% 12%, #d6ecff 0%, transparent 60%), radial-gradient(60% 55% at 72% 88%, #ffe6d6 0%, transparent 62%), radial-gradient(40% 45% at 28% 84%, #dcf3e6 0%, transparent 60%), #f7f7fa; grain 10% multiply"
+      },
+      "night": {
+        "media": "[data-theme=dark]",
+        "hero": "url(/bg/stars.png) center top / max(100%, 1600px) auto, linear-gradient(180deg, transparent 86%, #0d1129 100%), radial-gradient(58% 44% at 50% 64%, rgb(124 112 255 / 0.38) 0%, transparent 72%), radial-gradient(32% 26% at 50% 70%, rgb(255 196 222 / 0.13) 0%, transparent 72%), linear-gradient(180deg, #070a14 0%, #0c1130 42%, #161a42 74%, #0d1129 100%); grain 16% overlay"
+      }
+    },
+    "provenance": {
+      "stars": "public/bg/stars.png, generated procedurally",
+      "appIcons": "src/assets/icons/, from Apple's public App Store lookup API",
+      "screens": "src/assets/screens/, real app captures with sample data; Dynamic Island painted out for device consistency",
+      "font": "Bricolage Grotesque, self-hosted from public/fonts/ (latin, latin-ext)"
+    },
+    "shadows": [
+      {
+        "name": "device-drop",
+        "value": "inset 0 0 0 1px #4a4e58, inset 0 0 0 2px #15161b, 0 2px 4px rgb(0 0 0 / 0.25), 0 40px 70px -30px rgb(0 0 0 / 0.7)",
+        "purpose": "Phone bezels in the hero fan."
+      },
+      {
+        "name": "screen-lift",
+        "value": "0 1px 2px rgb(16 20 32 / 0.16), 0 18px 34px -20px rgb(16 20 32 / 0.5)",
+        "purpose": "Screenshots in app sheets."
+      },
+      {
+        "name": "icon-lift",
+        "value": "0 1px 2px rgb(16 20 32 / 0.2), 0 6px 14px -6px rgb(16 20 32 / 0.35)",
+        "purpose": "The large app icon in a sheet."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Chip lift and button press."
+      },
+      {
+        "name": "state-duration",
+        "value": "0.2s",
+        "purpose": "Colour and border transitions; button press uses 0.12s."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "scroll-behavior: auto",
+        "purpose": "Smooth scrolling is dropped under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-max",
+        "value": "40rem"
+      },
+      {
+        "name": "fan-narrow",
+        "value": "47.99rem"
+      },
+      {
+        "name": "wide",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "App Store Button",
+      "kind": "button",
+      "refersTo": "button-get",
+      "description": "The one primary action per app: a pill in the app's accent, hover to its deep.",
+      "html": "<a class=\"ds-get\" href=\"#\">Get it on the App Store <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></a>",
+      "css": ".ds-get{--accent:#2347d6;--deep:#142a7a;font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1rem .7rem;background:var(--accent);color:#fff;border-radius:999px;font-weight:650;line-height:1.2;text-decoration:none;transition:background-color .2s,transform .12s cubic-bezier(.16,1,.3,1)}.ds-get svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-get:hover{background:var(--deep)}.ds-get:active{transform:translateY(1px)}.ds-get:focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:999px}"
+    },
+    {
+      "name": "App Chip",
+      "kind": "chip",
+      "refersTo": "chip-app",
+      "description": "Frosted hero chip: real App Store icon, app name and an App Store label; links straight to the listing.",
+      "html": "<a class=\"ds-chip\" href=\"#\"><span class=\"ds-chip-icon\"></span><span class=\"ds-chip-name\">Groom Room</span><span class=\"ds-chip-store\">App Store <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></span></a>",
+      "css": ".ds-chip{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;display:inline-grid;grid-template-columns:auto 1fr;column-gap:.7rem;align-items:center;padding:.55rem .8rem .55rem .55rem;border:1px solid color-mix(in oklab,#151922 14%,transparent);border-radius:14px;background:rgb(255 255 255 / .7);backdrop-filter:blur(10px);color:#151922;text-decoration:none;transition:border-color .2s,transform .2s cubic-bezier(.16,1,.3,1)}.ds-chip:hover{border-color:color-mix(in oklab,#151922 40%,transparent);transform:translateY(-1px)}.ds-chip:focus-visible{outline:2px solid #2f4fc4;outline-offset:3px}.ds-chip-icon{grid-row:span 2;width:2.5rem;height:2.5rem;border-radius:22.5%;background:#5e8b6d}.ds-chip-name{font-weight:650;font-size:.9375rem;line-height:1.15}.ds-chip-store{display:inline-flex;align-items:center;gap:.25rem;font-size:.8125rem;color:#464c5a}.ds-chip-store svg{width:.75rem;height:.75rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header bar: logo and wordmark left, two plain text links right, hairline below.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-brand\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"2\" y=\"9\" width=\"15\" height=\"21\" rx=\"4\" fill=\"#1e8a58\" transform=\"rotate(-14 9.5 19.5)\"/><rect x=\"8\" y=\"6\" width=\"15\" height=\"21\" rx=\"4\" fill=\"#7058e3\" transform=\"rotate(-4 15.5 16.5)\"/><rect x=\"14\" y=\"4\" width=\"15\" height=\"21\" rx=\"4\" fill=\"#2347d6\" transform=\"rotate(8 21.5 14.5)\"/></svg>Really Cool Apps</a><nav class=\"ds-nav\"><a href=\"#\">Apps</a><a href=\"#\">Support &amp; privacy</a></nav></header>",
+      "css": ".ds-bar{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.5rem;border-bottom:1px solid color-mix(in oklab,#151922 14%,transparent);color:#151922}.ds-brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.125rem;letter-spacing:-.02em;text-decoration:none;color:inherit}.ds-nav{display:flex;gap:1.5rem;font-size:.9375rem;font-weight:500}.ds-nav a{color:#464c5a;text-decoration:none;transition:color .2s}.ds-nav a:hover{color:#151922}.ds-nav a:focus-visible,.ds-brand:focus-visible{outline:2px solid #2f4fc4;outline-offset:3px;border-radius:3px}"
+    },
+    {
+      "name": "App Sheet",
+      "kind": "card",
+      "refersTo": "app-sheet",
+      "description": "One app's section: flat tint wash, real icon, name in the app's deep, ruled facts, the App Store button and quiet links.",
+      "html": "<section class=\"ds-sheet\"><span class=\"ds-sheet-icon\"></span><h3>Health from Home</h3><p class=\"ds-sheet-tag\">Short movement breaks while you work from home.</p><ul class=\"ds-sheet-facts\"><li>iPhone, iOS 26 or later</li><li>Everything stays on your iPhone</li><li>No account, no ads, no tracking</li></ul><p class=\"ds-sheet-more\"><a href=\"#\">Support</a> <span aria-hidden=\"true\">·</span> <a href=\"#\">Privacy policy</a></p></section>",
+      "css": ".ds-sheet{--accent:#5b43d6;--deep:#3a2a8c;--tint:#ebe7fc;font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;padding:2rem;background:var(--tint);border-radius:1.5rem;color:#151922;max-width:24rem}.ds-sheet-icon{display:block;width:4rem;height:4rem;border-radius:22.5%;background:#7058e3;box-shadow:0 1px 2px rgb(16 20 32 / .2),0 6px 14px -6px rgb(16 20 32 / .35)}.ds-sheet h3{margin:1rem 0 0;font-size:2rem;font-weight:750;line-height:1;letter-spacing:-.03em;color:var(--deep)}.ds-sheet-tag{margin:.5rem 0 0;font-size:1.25rem;line-height:1.35}.ds-sheet-facts{list-style:none;margin:1.1rem 0 0;padding:0;font-size:.9375rem;color:#464c5a}.ds-sheet-facts li{padding:.5rem 0;border-top:1px solid color-mix(in oklab,var(--deep) 18%,var(--tint))}.ds-sheet-more{margin:1rem 0 0;font-size:.9375rem;color:#464c5a}.ds-sheet-more a{color:inherit;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,#151922 35%,var(--tint))}.ds-sheet-more a:hover{text-decoration-color:currentColor}.ds-sheet-more a:focus-visible{outline:2px solid var(--deep);outline-offset:3px;border-radius:3px}"
+    },
+    {
+      "name": "Phone Bezel",
+      "kind": "custom",
+      "refersTo": "phone-bezel",
+      "description": "Pure-CSS black device frame holding a real app screen; used in the hero fan.",
+      "html": "<div class=\"ds-phone\"><div class=\"ds-phone-screen\"></div></div>",
+      "css": ".ds-phone{width:11rem;padding:.4rem;background:#0b0c10;border-radius:14% / 6.5%;box-shadow:inset 0 0 0 1px #4a4e58,inset 0 0 0 2px #15161b,0 2px 4px rgb(0 0 0 / .25),0 40px 70px -30px rgb(0 0 0 / .7);transform:rotate(-8deg);transition:transform .2s cubic-bezier(.16,1,.3,1)}.ds-phone-screen{aspect-ratio:9/19.5;border-radius:13% / 6%;background:linear-gradient(180deg,#e4e9fb,#fff)}"
+    },
+    {
+      "name": "Footer Board",
+      "kind": "custom",
+      "refersTo": "footer-board",
+      "description": "Dark board in both themes listing every app's support and legal links.",
+      "html": "<footer class=\"ds-board\"><h2>Support and privacy</h2><ul><li><strong>HabitFlow</strong><a href=\"#\">Support</a><a href=\"#\">Privacy policy</a></li></ul><p class=\"ds-board-colophon\">No cookies, no trackers.</p></footer>",
+      "css": ".ds-board{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;background:#151922;color:#f4f5f1;padding:2.5rem 1.5rem}.ds-board h2{margin:0;font-size:2rem;font-weight:750;letter-spacing:-.03em;line-height:1}.ds-board ul{list-style:none;margin:1.5rem 0 0;padding:1rem 0 0;border-top:1px solid color-mix(in oklab,#f4f5f1 22%,#151922)}.ds-board li{display:grid;gap:.3rem}.ds-board strong{font-size:1.25rem;letter-spacing:-.02em}.ds-board a{color:#f4f5f1;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,#f4f5f1 40%,#151922)}.ds-board a:hover{text-decoration-color:#f4f5f1}.ds-board a:focus-visible{outline:2px solid #f4f5f1;outline-offset:3px;border-radius:3px}.ds-board-colophon{margin:2rem 0 0;font-size:.875rem;color:color-mix(in oklab,#f4f5f1 72%,#151922)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sky Above the Shelf",
+    "overview": "A quiet, premium product page. Each visit opens under a sky: a pastel dawn in light mode, a starry ink night in dark mode, chosen by the visitor's system setting until they flip the header's sun/moon switch, which their device remembers. Under that sky the real apps are the content. Four phones in real black bezels fan up from a pivot far below the fold, and below them each app gets its own colour-washed sheet of real screens, plain facts and one App Store button. The studio's name is fun; the page carries that lightly through colour and the fanned-card logo, and lets craft carry the rest.\n\nDensity is calm. One centred pitch, generous section spacing, and type that is heavy and tight only where it is display. Everything else is plain and readable. Atmosphere lives in the hero sky and stops there; the sheets and footer are flat, colour-led surfaces.\n\nThe confirmed rejections from the build's taste history are part of the system: it is fun but never cartoonish, and it refuses mascot heroes, catalogue grids and novelty interaction.",
+    "keyCharacteristics": [
+      "Two first-class themes, Dawn (light) and Night (dark), set on `<html data-theme>` before first paint: the visitor's saved choice, else `prefers-color-scheme`.",
+      "Real App Store icons and real app screens with sample data; nothing mocked or drawn.",
+      "One typeface, Bricolage Grotesque, self-hosted, heavy and tight in display, plain in body.",
+      "Each app carries its own four-colour set (accent, deep, tint, card) that scopes its sheet, button and logo card.",
+      "Pure-CSS phone bezels; flat colour sheets; a dark footer board in both themes."
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Colour Rule",
+        "body": "Colour belongs to the apps. A surface about one app takes that app's accent, deep and tint and nothing else; studio-level surfaces stay neutral apart from the focus and selection accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sky Stays Up Rule",
+        "body": "The dawn mesh, star field, bloom and grain live in the hero only. Every surface below it is flat colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heavy Only at the Top Rule",
+        "body": "Weights above 650 and negative tracking belong to headings and the wordmark. Body, facts and labels stay at regular weight with default tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Objects Cast Shadows Rule",
+        "body": "Shadows belong to devices, screens and icons. Panels, chips, buttons and the footer never get one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Dawn and Night equally finished; every new surface gets both, styled from `[data-theme=\"dark\"]`, never from a raw `prefers-color-scheme` query.",
+      "Do scope a surface about one app with that app's accent, deep and tint from `src/data/apps.ts`, and add a full four-colour set when a new app ships.",
+      "Do show apps through real App Store icons and real screens in pure-CSS bezels, with the sample-data note where screens carry sample data.",
+      "Do keep app icons at the 22.5% squircle radius and device frames at their elliptical radii.",
+      "Do use the ease-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`) and 0.2s transitions for the few state changes, and honour reduced motion.",
+      "Do self-host Bricolage Grotesque and keep it the only family."
+    ],
+    "donts": [
+      "Don't make it cartoonish: no mascot heroes, illustrated characters or goofy display tricks; wit stays in small doses.",
+      "Don't lay apps out as a catalogue grid of uniform cards.",
+      "Don't add novelty interaction (cursor effects, scroll-jacking, draggable toys).",
+      "Don't carry the sky's gradients, stars or grain onto sheets, footer or support pages.",
+      "Don't put shadows on panels, chips or buttons.",
+      "Don't mock up or redraw app UI, or show ratings, prices, reviews or download counts."
+    ]
+  }
+}

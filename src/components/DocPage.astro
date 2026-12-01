@@ -1,0 +1,154 @@
+---
+// Shell for an app's support, privacy and terms pages: the site header, the app's
+// identity with tabs between its pages, the document, and the site footer.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import type { App } from "../data/apps.ts";
+import Base from "../layouts/Base.astro";
+import "../styles/prose.css";
+import Footer from "./Footer.astro";
+import SiteHeader from "./SiteHeader.astro";
+
+export type DocKind = "support" | "privacy" | "terms";
+
+interface Props {
+	app: App;
+	kind: DocKind;
+	title: string;
+	html: string;
+}
+
+const { app, kind, title, html } = Astro.props;
+const icons = import.meta.glob<{ default: ImageMetadata }>("../assets/icons/*.png", { eager: true });
+const icon = icons[`../assets/icons/${app.slug}.png`]?.default;
+if (!icon) throw new Error(`Missing icon for ${app.slug}`);
+
+const tabs: { kind: DocKind; label: string; href?: string }[] = [
+	{ kind: "support", label: "Support", href: app.links.support },
+	{ kind: "privacy", label: "Privacy policy", href: app.links.privacy },
+	{ kind: "terms", label: "Terms of use", href: app.links.terms },
+];
+const descriptions: Record<DocKind, string> = {
+	support: `Help and contact details for ${app.name}.`,
+	privacy: `How ${app.name} handles your information.`,
+	terms: `The terms of use for ${app.name}.`,
+};
+const style = `--doc-accent:${app.colour.accent};--doc-tint:${app.colour.tint}`;
+---
+
+<Base title={`${title} · ${app.name}`} description={descriptions[kind]} skipTo="#doc" skipLabel="Skip to the page">
+	<div class="page" style={style}>
+		<SiteHeader />
+		<main class="doc" id="doc">
+			<div class="app-head">
+				<a class="app-id" href={`/${app.slug}/`}>
+					<Image src={icon} alt="" width={96} height={96} densities={[1, 2]} />
+					<span>{app.name}</span>
+				</a>
+				<nav class="tabs" aria-label={`${app.name} pages`}>
+					{
+						tabs
+							.filter((t) => t.href)
+							.map((t) => (
+								<a href={t.href} aria-current={t.kind === kind ? "page" : undefined}>
+									{t.label}
+								</a>
+							))
+					}
+				</nav>
+			</div>
+			<h1>{title}</h1>
+			<article class="prose" set:html={html} />
+		</main>
+	</div>
+	<Footer />
+</Base>
+
+<style>
+	.page {
+		background:
+			radial-gradient(60% 22rem at 8% 0%, #e7e3ff 0%, transparent 70%),
+			radial-gradient(50% 20rem at 92% 0%, #dcecfb 0%, transparent 70%),
+			var(--paper);
+	}
+	:global([data-theme="dark"]) .page {
+		background:
+			url("/bg/stars.png") center top / max(100%, 1600px) auto no-repeat,
+			linear-gradient(180deg, #070a14 0%, #0c1130 14rem, var(--paper) 30rem);
+	}
+
+	.doc {
+		max-width: 46rem;
+		margin: 0 auto;
+		padding: clamp(2rem, 1rem + 3vw, 3.5rem) var(--edge) 0;
+	}
+
+	.app-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem 1.5rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid var(--rule);
+	}
+	.app-id {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		font-weight: 700;
+		font-size: 1.125rem;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+	}
+	.app-id :global(img) {
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: 22.5%;
+		box-shadow:
+			0 1px 2px rgb(16 20 32 / 0.2),
+			0 6px 14px -6px rgb(16 20 32 / 0.35);
+	}
+
+	.tabs {
+		display: flex;
+		gap: 0.25rem;
+		padding: 0.25rem;
+		border: 1px solid var(--rule);
+		border-radius: 999px;
+		background: color-mix(in oklab, var(--paper) 70%, transparent);
+	}
+	.tabs a {
+		padding: 0.35rem 0.8rem;
+		border-radius: 999px;
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: var(--ink-2);
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color 0.2s,
+			color 0.2s;
+	}
+	.tabs a:hover {
+		color: var(--ink);
+	}
+	.tabs a[aria-current="page"] {
+		background: var(--doc-accent);
+		color: #fff;
+	}
+	:global([data-theme="dark"]) .tabs a[aria-current="page"] {
+		background: color-mix(in oklab, var(--doc-accent) 75%, white);
+		color: #0b0e1a;
+	}
+
+	h1 {
+		margin-top: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+		font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.25rem);
+		letter-spacing: -0.04em;
+		line-height: 1;
+	}
+	.prose {
+		margin-top: 1.25rem;
+	}
+</style>

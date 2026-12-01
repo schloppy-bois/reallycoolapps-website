@@ -1,0 +1,144 @@
+/* Long-form support and legal text. The markup is ported verbatim from each app's
+   original pages, so these rules style its classes (.meta, .note, .card, details…). */
+
+.prose {
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	color: var(--ink);
+}
+.prose > * + *,
+.prose section > * + * {
+	margin-top: 1rem;
+}
+.prose h2 {
+	margin-top: 2.6rem;
+	font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+.prose h3 {
+	margin-top: 1.8rem;
+	font-size: 1.125rem;
+	font-weight: 680;
+	letter-spacing: -0.01em;
+}
+.prose section > h2:first-child,
+.prose section > h3:first-child {
+	margin-top: 2.6rem;
+}
+.prose p,
+.prose li {
+	max-width: 68ch;
+	text-wrap: pretty;
+}
+.prose ul,
+.prose ol {
+	padding-left: 1.25rem;
+}
+.prose li + li {
+	margin-top: 0.4rem;
+}
+.prose a {
+	color: var(--doc-accent, var(--accent));
+	text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+}
+.prose a:hover {
+	text-decoration-color: currentColor;
+}
+.prose strong {
+	font-weight: 650;
+}
+
+/* Small print and dates. */
+.prose .meta,
+.prose .note {
+	font-size: 0.9375rem;
+	color: var(--ink-2);
+}
+.prose .intro,
+.prose .lead {
+	font-size: 1.1875rem;
+	line-height: 1.5;
+	color: var(--ink-2);
+}
+
+/* "In short" summaries and contact boxes sit on a tint of the app's colour. */
+.prose .card,
+.prose .summary,
+.prose .contact,
+.prose .version-note {
+	margin-top: 1.75rem;
+	padding: 1.1rem 1.25rem;
+	border-radius: 14px;
+	background: var(--doc-tint);
+	border: 1px solid color-mix(in oklab, var(--doc-accent) 18%, transparent);
+}
+.prose .card > :first-child,
+.prose .summary > :first-child,
+.prose .contact > :first-child,
+.prose .version-note > :first-child {
+	margin-top: 0;
+}
+.prose .contact h2,
+.prose .version-note h2 {
+	font-size: 1.125rem;
+}
+
+/* Questions that open in place. */
+.prose details {
+	margin-top: 0;
+	border-top: 1px solid var(--rule);
+}
+.prose details:last-of-type {
+	border-bottom: 1px solid var(--rule);
+}
+.prose h2 + details,
+.prose section > details:first-of-type {
+	margin-top: 1rem;
+}
+.prose summary {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.85rem 0;
+	font-weight: 620;
+	cursor: pointer;
+	list-style: none;
+}
+.prose summary::-webkit-details-marker {
+	display: none;
+}
+.prose summary::after {
+	content: "";
+	flex: none;
+	width: 0.55rem;
+	height: 0.55rem;
+	border-right: 1.6px solid var(--ink-2);
+	border-bottom: 1.6px solid var(--ink-2);
+	transform: translateY(-0.15rem) rotate(45deg);
+	transition: transform 0.25s var(--ease-out);
+}
+.prose details[open] > summary::after {
+	transform: translateY(0.1rem) rotate(-135deg);
+}
+.prose details > :not(summary) {
+	margin-top: 0;
+	padding-bottom: 0.9rem;
+	color: var(--ink-2);
+}
+.prose details > p + p {
+	padding-top: 0;
+}
+
+:root[data-theme="dark"] .prose .card,
+:root[data-theme="dark"] .prose .summary,
+:root[data-theme="dark"] .prose .contact,
+:root[data-theme="dark"] .prose .version-note {
+	background: color-mix(in oklab, var(--doc-accent) 14%, var(--paper));
+	border-color: color-mix(in oklab, var(--doc-accent) 30%, transparent);
+}
+:root[data-theme="dark"] .prose a {
+	color: color-mix(in oklab, var(--doc-accent) 45%, white);
+}

@@ -1,0 +1,181 @@
+---
+// Site header: logo and name, the two site links, and the light/dark switch.
+// The switch follows the system until the visitor picks, then remembers on their device.
+import Logo from "./Logo.astro";
+
+interface Props {
+	/** On the home page the Apps link is an in-page anchor. */
+	home?: boolean;
+}
+
+const { home = false } = Astro.props;
+---
+
+<header class="bar">
+	<a class="brand" href="/" aria-label="Really Cool Apps, home">
+		<Logo size={30} />
+		<span>Really Cool Apps</span>
+	</a>
+	<nav aria-label="Site">
+		<a class="nav-apps" href={home ? "#apps" : "/#apps"}>Apps</a>
+		<a href="#support">Support &amp; privacy</a>
+		<button class="theme" type="button" data-theme-toggle aria-label="Switch to dark mode">
+			<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+			</svg>
+			<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+				<circle cx="12" cy="12" r="4.2" />
+				<path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+			</svg>
+		</button>
+	</nav>
+</header>
+
+<style>
+	.bar {
+		--bar-line: var(--line, color-mix(in oklab, var(--ink) 14%, transparent));
+		--bar-chip: var(--chip, color-mix(in oklab, var(--paper) 70%, transparent));
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		width: 100%;
+		max-width: 80rem;
+		margin: 0 auto;
+		padding: max(1.1rem, env(safe-area-inset-top)) var(--edge) 1.1rem;
+		border-bottom: 1px solid var(--bar-line);
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-weight: 700;
+		font-size: 1.125rem;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+	}
+	nav {
+		display: flex;
+		gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+	nav a {
+		color: var(--ink-2);
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+	nav a:hover {
+		color: var(--ink);
+	}
+	nav {
+		align-items: center;
+	}
+	.brand,
+	nav a {
+		white-space: nowrap;
+	}
+
+	/* Light/dark switch: follows the system until the visitor picks, then remembers. */
+	.theme {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		margin: -0.35rem -0.35rem -0.35rem 0;
+		padding: 0;
+		border: 1px solid var(--bar-line);
+		border-radius: 999px;
+		background: var(--bar-chip);
+		color: var(--ink-2);
+		cursor: pointer;
+		transition:
+			color 0.2s,
+			border-color 0.2s,
+			transform 0.2s var(--ease-out);
+	}
+	.theme:hover {
+		color: var(--ink);
+		border-color: color-mix(in oklab, var(--ink) 35%, transparent);
+	}
+	.theme:active {
+		transform: scale(0.94);
+	}
+	.theme svg {
+		width: 1.05rem;
+		height: 1.05rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.7;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.icon-sun {
+		display: none;
+	}
+	:global([data-theme="dark"]) .icon-sun {
+		display: block;
+	}
+	:global([data-theme="dark"]) .icon-moon {
+		display: none;
+	}
+
+	@media (max-width: 40rem) {
+		.brand {
+			font-size: 0.9375rem;
+			gap: 0.45rem;
+		}
+		.brand :global(svg) {
+			width: 26px;
+			height: 26px;
+		}
+		nav {
+			gap: 0.75rem;
+			font-size: 0.8125rem;
+		}
+		.theme {
+			width: 2rem;
+			height: 2rem;
+		}
+	}
+
+	/* Narrow phones: the app buttons sit just below, so the header keeps only support and the switch. */
+	@media (max-width: 26rem) {
+		.nav-apps {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+	const root = document.documentElement;
+	const system = window.matchMedia("(prefers-color-scheme: dark)");
+
+	function apply(theme: "light" | "dark") {
+		root.dataset.theme = theme;
+		document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#070a14" : "#f7f7fa");
+		button?.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+	}
+
+	apply(root.dataset.theme === "dark" ? "dark" : "light");
+
+	button?.addEventListener("click", () => {
+		const next = root.dataset.theme === "dark" ? "light" : "dark";
+		apply(next);
+		try {
+			localStorage.setItem("theme", next);
+		} catch {}
+	});
+
+	// Until the visitor picks, keep following the system setting.
+	system.addEventListener("change", (e) => {
+		let saved = null;
+		try {
+			saved = localStorage.getItem("theme");
+		} catch {}
+		if (!saved) apply(e.matches ? "dark" : "light");
+	});
+</script>

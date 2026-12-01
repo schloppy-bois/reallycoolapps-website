@@ -1,0 +1,54 @@
+---
+import "../styles/global.css";
+
+interface Props {
+	title: string;
+	description: string;
+	/** Where "skip to content" jumps. */
+	skipTo?: string;
+	skipLabel?: string;
+}
+
+const { title, description, skipTo = "#apps", skipLabel = "Skip to the apps" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<meta name="theme-color" content="#f7f7fa" />
+		<script is:inline>
+			// Set the theme before first paint: the visitor's saved choice, else their system setting.
+			(() => {
+				let saved = null;
+				try {
+					saved = localStorage.getItem("theme");
+				} catch {}
+				const theme =
+					saved === "light" || saved === "dark"
+						? saved
+						: matchMedia("(prefers-color-scheme: dark)").matches
+							? "dark"
+							: "light";
+				document.documentElement.dataset.theme = theme;
+				document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#070a14" : "#f7f7fa");
+			})();
+		</script>
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:type" content="website" />
+		<link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip" href={skipTo}>{skipLabel}</a>
+		<slot />
+	</body>
+</html>

@@ -1,0 +1,294 @@
+---
+// Front page hero: header, a centred pitch with each app's App Store link, and
+// all four apps fanned on phones below, cut by the fold so the page invites a scroll.
+// Light mode sits on a pastel dawn gradient; dark mode on a starry night sky.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { appStoreUrl, apps } from "../data/apps.ts";
+import SiteHeader from "./SiteHeader.astro";
+
+const icons = import.meta.glob<{ default: ImageMetadata }>("../assets/icons/*.png", { eager: true });
+const screens = import.meta.glob<{ default: ImageMetadata }>("../assets/screens/*/*.png", { eager: true });
+
+const phones = apps.map((app) => {
+	const first = app.screens[0];
+	const shot = screens[`../assets/screens/${app.slug}/${first.file}`]?.default;
+	const icon = icons[`../assets/icons/${app.slug}.png`]?.default;
+	if (!shot || !icon) throw new Error(`Missing assets for ${app.slug}`);
+	return { app, shot, icon, alt: first.alt };
+});
+---
+
+<div class="hero">
+	<SiteHeader home />
+
+	<div class="stage-wrap">
+		<div class="pitch">
+			<h1>Small iPhone apps that mind their own business.</h1>
+			<p class="sub">Four apps from a two-person studio. No accounts, no ads.</p>
+			<ul class="chips" aria-label="Get the apps on the App Store">
+				{
+					phones.map(({ app, icon }) => (
+						<li>
+							<a href={appStoreUrl(app)}>
+								<Image src={icon} alt="" width={80} height={80} densities={[1, 2]} loading="eager" />
+								<span class="chip-name">{app.name}</span>
+								<span class="chip-store">
+									App Store
+									<svg viewBox="0 0 16 16" aria-hidden="true">
+										<path d="M5 11 11 5M6 5h5v5" />
+									</svg>
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="stage">
+			{
+				phones.map(({ shot, alt }, i) => (
+					<div class="phone" style={`--i:${i}`}>
+						<Image
+							src={shot}
+							alt={alt}
+							widths={[300, 460, 640]}
+							sizes="(min-width: 48rem) 17rem, 46vw"
+							quality={82}
+							loading="eager"
+						/>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</div>
+
+<style>
+	.hero {
+		--chip: rgb(255 255 255 / 0.7);
+		--line: color-mix(in oklab, var(--ink) 14%, transparent);
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		color: var(--ink);
+		display: flex;
+		flex-direction: column;
+		/* Dawn: a soft pastel morning. */
+		background:
+			linear-gradient(180deg, transparent 72%, var(--paper) 100%),
+			radial-gradient(55% 70% at 8% 0%, #e4dfff 0%, transparent 62%),
+			radial-gradient(45% 60% at 92% 12%, #d6ecff 0%, transparent 60%),
+			radial-gradient(60% 55% at 72% 88%, #ffe6d6 0%, transparent 62%),
+			radial-gradient(40% 45% at 28% 84%, #dcf3e6 0%, transparent 60%),
+			var(--paper);
+	}
+
+	/* Fine grain, so the gradients read as material rather than banding. */
+	.hero::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+		opacity: 0.1;
+		mix-blend-mode: multiply;
+	}
+
+	:global([data-theme="dark"]) .hero {
+		--chip: rgb(255 255 255 / 0.07);
+		--line: rgb(255 255 255 / 0.14);
+		/* Night: stars over deep ink, with a bloom of light behind the phones. */
+		background:
+			url("/bg/stars.png") center top / max(100%, 1600px) auto no-repeat,
+			linear-gradient(180deg, transparent 86%, var(--paper) 100%),
+			radial-gradient(58% 44% at 50% 64%, rgb(124 112 255 / 0.38) 0%, transparent 72%),
+			radial-gradient(32% 26% at 50% 70%, rgb(255 196 222 / 0.13) 0%, transparent 72%),
+			linear-gradient(180deg, #070a14 0%, #0c1130 42%, #161a42 74%, var(--paper) 100%);
+	}
+
+	:global([data-theme="dark"]) .hero::after {
+		opacity: 0.16;
+		mix-blend-mode: overlay;
+	}
+
+
+	.stage-wrap {
+		width: 100%;
+		max-width: 80rem;
+		margin: 0 auto;
+		padding: clamp(2rem, 1rem + 3vw, 3.25rem) var(--edge) 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: clamp(2rem, 1rem + 2.5vw, 3rem);
+		text-align: center;
+	}
+
+	h1 {
+		margin-inline: auto;
+		max-width: 18ch;
+		font-size: clamp(2.4rem, 1.3rem + 4.4vw, 4.6rem);
+		font-weight: 720;
+		letter-spacing: -0.04em;
+		line-height: 0.98;
+	}
+	.sub {
+		margin: 1.1rem auto 0;
+		max-width: 34ch;
+		font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3rem);
+		line-height: 1.45;
+		color: var(--ink-2);
+	}
+
+	.chips {
+		list-style: none;
+		margin: clamp(1.25rem, 0.8rem + 1.5vw, 1.75rem) auto 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.6rem;
+		max-width: 30rem;
+		text-align: left;
+	}
+	.chips a {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-rows: auto auto;
+		column-gap: 0.7rem;
+		align-items: center;
+		height: 100%;
+		padding: 0.55rem 0.8rem 0.55rem 0.55rem;
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		background: var(--chip);
+		backdrop-filter: blur(10px);
+		text-decoration: none;
+		transition:
+			border-color 0.2s,
+			transform 0.2s var(--ease-out);
+	}
+	.chips a:hover {
+		border-color: color-mix(in oklab, var(--ink) 40%, transparent);
+		transform: translateY(-1px);
+	}
+	.chips :global(img) {
+		grid-row: span 2;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 22.5%;
+	}
+	.chip-name {
+		font-weight: 650;
+		font-size: 0.9375rem;
+		line-height: 1.15;
+	}
+	.chip-store {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		font-size: 0.8125rem;
+		color: var(--ink-2);
+	}
+	.chip-store svg {
+		width: 0.75rem;
+		height: 0.75rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	/* The fan: four phones dealt from a pivot far below the fold. */
+	.stage {
+		position: relative;
+		width: 100%;
+		max-width: 62rem;
+		height: clamp(19rem, 8rem + 22vw, 29rem);
+		overflow-x: visible;
+		overflow-y: clip;
+	}
+	/* The phones dissolve into the page rather than ending on a hard cut. */
+	.stage::after {
+		content: "";
+		position: absolute;
+		left: -60%;
+		right: -60%;
+		bottom: 0;
+		height: 42%;
+		z-index: 10;
+		pointer-events: none;
+		background: linear-gradient(180deg, color-mix(in oklab, var(--paper) 0%, transparent) 0%, var(--paper) 92%);
+	}
+	.phone {
+		position: absolute;
+		width: 27%;
+		left: 36.5%;
+		top: 8%;
+		padding: 1.15%;
+		background: #0b0c10;
+		border-radius: 14% / 6.5%;
+		transform-origin: 50% 190%;
+		z-index: var(--i);
+		box-shadow:
+			inset 0 0 0 1px #4a4e58,
+			inset 0 0 0 2px #15161b,
+			0 2px 4px rgb(0 0 0 / 0.25),
+			0 40px 70px -30px rgb(0 0 0 / 0.7);
+	}
+	.phone :global(img) {
+		width: 100%;
+		height: auto;
+		border-radius: 13% / 6%;
+	}
+	.phone:nth-child(1) {
+		transform: rotate(-24deg);
+	}
+	.phone:nth-child(2) {
+		transform: rotate(-8deg);
+	}
+	.phone:nth-child(3) {
+		transform: rotate(8deg);
+	}
+	.phone:nth-child(4) {
+		transform: rotate(24deg);
+	}
+
+	@media (min-width: 64rem) {
+		.chips {
+			grid-template-columns: repeat(4, auto);
+			max-width: none;
+		}
+	}
+
+	@media (max-width: 47.99rem) {
+		.stage {
+			height: clamp(19rem, 70vw, 24rem);
+			width: calc(100% + 2 * var(--edge));
+			margin-inline: calc(-1 * var(--edge));
+		}
+		.phone {
+			width: 38%;
+			left: 31%;
+			top: 7%;
+			transform-origin: 50% 150%;
+		}
+		.phone:nth-child(1) {
+			transform: rotate(-17deg);
+		}
+		.phone:nth-child(2) {
+			transform: rotate(-5.5deg);
+		}
+		.phone:nth-child(3) {
+			transform: rotate(5.5deg);
+		}
+		.phone:nth-child(4) {
+			transform: rotate(17deg);
+		}
+	}
+
+</style>
+
