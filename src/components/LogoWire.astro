@@ -1,0 +1,62 @@
+---
+// The logo drawn as a wireframe: the same three fanned cards, outline only, with
+// faint construction lines (the fan's arc, its centre axis and a ruled baseline).
+// Strokes use currentColor, so it reads in both themes.
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props;
+
+// The three cards of the logo, scaled 6x from its 32-unit grid.
+const cards = [
+	{ x: 12, y: 54, r: -14, cx: 57, cy: 117 },
+	{ x: 48, y: 36, r: -4, cx: 93, cy: 99 },
+	{ x: 84, y: 24, r: 8, cx: 129, cy: 87 },
+];
+const w = 90;
+const h = 126;
+---
+
+<svg class:list={["wire", className]} viewBox="-24 -14 240 216" role="img" aria-label="Really Cool Apps logo">
+	<g class="guides" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke">
+		<path d="M-14 176 A 150 150 0 0 1 206 130" stroke-dasharray="2 5"></path>
+		<line x1="93" y1="-6" x2="93" y2="200" stroke-dasharray="1 6"></line>
+		<line x1="-18" y1="192" x2="210" y2="192"></line>
+		{Array.from({ length: 12 }, (_, i) => <line x1={-18 + i * 20} y1="188" x2={-18 + i * 20} y2="196" />)}
+	</g>
+	<g class="cards" fill="none" stroke="currentColor" stroke-linejoin="round">
+		{
+			cards.map((c) => (
+				<g transform={`rotate(${c.r} ${c.cx} ${c.cy})`}>
+					<rect x={c.x} y={c.y} width={w} height={h} rx="16" vector-effect="non-scaling-stroke" />
+					<rect class="inner" x={c.x + 9} y={c.y + 9} width={w - 18} height={h - 18} rx="9" vector-effect="non-scaling-stroke" />
+				</g>
+			))
+		}
+	</g>
+	<g class="pivots" fill="currentColor">
+		{cards.map((c) => <circle cx={c.cx} cy={c.cy} r="1.6" />)}
+	</g>
+</svg>
+
+<style>
+	.wire {
+		display: block;
+		overflow: visible;
+	}
+	.guides {
+		opacity: 0.28;
+		stroke-width: 1;
+	}
+	.cards {
+		stroke-width: 1.6;
+	}
+	.inner {
+		opacity: 0.35;
+		stroke-width: 1;
+		stroke-dasharray: 3 4;
+	}
+	.pivots {
+		opacity: 0.55;
+	}
+</style>

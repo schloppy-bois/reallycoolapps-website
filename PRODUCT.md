@@ -43,7 +43,7 @@ The current policies share a factual thread:
 - Data stays on the device, or in the user's own iCloud for Groom Room.
 - The only analytics anywhere is Pedometer Pro 1.2's opt-in, anonymous usage statistics (PostHog).
 
-The user approved the front page's "No accounts, no ads" line on 2026-12-01 by choosing the final hero. The broader "data stays on the device" thread is still only stated per app, in each app's own facts.
+Withdrawn on 2026-12-01: the user said the apps will collect user data and show ads going forward. The front page must not claim privacy, no ads, no accounts, a number of apps or a team size. Per-app facts describe each app's current policy, and must change when that policy does.
 
 ## Operating Context
 
@@ -110,6 +110,7 @@ The user approved the front page's "No accounts, no ads" line on 2026-12-01 by c
 - **Domain:** reallycoolapps.com.
 - **App names:** exactly as listed above.
 - **Publisher:** the site and its pages present Really Cool Apps as the maker. Legal pages can still name the App Store seller where the law requires it.
+- **No claims in the studio voice (binding, 2026-12-01):** front-page copy stays generic. It may not make claims about data practices, advertising, how many apps there are, or how many people make them.
 - **Tone (confirmed by the user, binding):** "Really Cool Apps" is a fun name, and the site can carry that energy lightly, but it must never look silly, goofy or cartoonish. Wit belongs in small doses; craft carries the rest.
 - **Voice:** the existing support and legal pages are plain, direct and short, and lead with an "In short" summary. This is observed, not yet confirmed as binding.
 

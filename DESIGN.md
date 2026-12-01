@@ -1,6 +1,6 @@
 ---
 name: Really Cool Apps
-description: Small iPhone apps that mind their own business; a quiet, premium product page under a dawn or night sky.
+description: A quiet, premium product page for Really Cool Apps under a dawn or night sky, led by a wireframe logo.
 colors:
   paper: "#f7f7fa"
   ink: "#151922"
