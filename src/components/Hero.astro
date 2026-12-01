@@ -29,20 +29,20 @@ const phones = apps.map((app) => {
 				<LogoWire class="mark" />
 				<h1><span>Really</span> <span>Cool</span> <span>Apps</span></h1>
 			</div>
-			<p class="sub">Apps for iPhone.</p>
+			<p class="sub">Why use an app when you could use a really cool app?</p>
 			<ul class="chips" aria-label="Get the apps on the App Store">
 				{
 					phones.map(({ app, icon }) => (
 						<li>
 							<a href={appStoreUrl(app)}>
 								<Image src={icon} alt="" width={80} height={80} densities={[1, 2]} loading="eager" />
-								<span class="chip-name">{app.name}</span>
-								<span class="chip-store">
-									App Store
-									<svg viewBox="0 0 16 16" aria-hidden="true">
-										<path d="M5 11 11 5M6 5h5v5" />
-									</svg>
+								<span class="chip-name">
+									{app.name}
+									<span class="visually-hidden">, on the App Store</span>
 								</span>
+								<svg class="chip-arrow" viewBox="0 0 16 16" aria-hidden="true">
+									<path d="M5 11 11 5M6 5h5v5" />
+								</svg>
 							</a>
 						</li>
 					))
@@ -157,8 +157,9 @@ const phones = apps.map((app) => {
 		display: block;
 	}
 	.sub {
-		margin: 1.1rem auto 0;
-		max-width: 34ch;
+		margin: 1.25rem auto 0;
+		max-width: 52ch;
+		text-wrap: balance;
 		font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3rem);
 		line-height: 1.45;
 		color: var(--ink-2);
@@ -176,9 +177,8 @@ const phones = apps.map((app) => {
 	}
 	.chips a {
 		display: grid;
-		grid-template-columns: auto 1fr;
-		grid-template-rows: auto auto;
-		column-gap: 0.7rem;
+		grid-template-columns: auto 1fr auto;
+		column-gap: 0.65rem;
 		align-items: center;
 		height: 100%;
 		padding: 0.55rem 0.8rem 0.55rem 0.55rem;
@@ -196,9 +196,8 @@ const phones = apps.map((app) => {
 		transform: translateY(-1px);
 	}
 	.chips :global(img) {
-		grid-row: span 2;
-		width: 2.5rem;
-		height: 2.5rem;
+		width: 2.25rem;
+		height: 2.25rem;
 		border-radius: 22.5%;
 	}
 	.chip-name {
@@ -206,16 +205,19 @@ const phones = apps.map((app) => {
 		font-size: 0.9375rem;
 		line-height: 1.15;
 	}
-	.chip-store {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		font-size: 0.8125rem;
+	.chip-arrow {
 		color: var(--ink-2);
+		transition:
+			color 0.2s,
+			transform 0.2s var(--ease-out);
 	}
-	.chip-store svg {
-		width: 0.75rem;
-		height: 0.75rem;
+	.chips a:hover .chip-arrow {
+		color: var(--ink);
+		transform: translate(1px, -1px);
+	}
+	.chip-arrow {
+		width: 0.8rem;
+		height: 0.8rem;
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.8;
@@ -282,6 +284,20 @@ const phones = apps.map((app) => {
 		.chips {
 			grid-template-columns: repeat(4, auto);
 			max-width: none;
+		}
+	}
+
+	@media (max-width: 30rem) {
+		.chips a {
+			column-gap: 0.5rem;
+			padding: 0.5rem 0.6rem 0.5rem 0.5rem;
+		}
+		.chips :global(img) {
+			width: 2rem;
+			height: 2rem;
+		}
+		.chip-name {
+			font-size: 0.875rem;
 		}
 	}
 

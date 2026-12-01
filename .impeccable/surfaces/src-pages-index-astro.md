@@ -40,13 +40,13 @@ OWN-WORLD:
 - **Phones:** real black-bezel devices.
 - **App chips:** frosted, carrying the App Store icons.
 - **Type:** Bricolage Grotesque, heavy and tight in display, plain in body.
-- **Logo:** three fanned cards in app colours.
+- **Logo:** three tiles stacked in isometric projection, monochrome outline.
 
 STORY: the visitor reads the pitch, taps an app chip to reach the App Store, or scrolls to "A closer look". There they find every screen, three facts, GET, and Support and Privacy links per app. The footer lists all support and legal links.
 
 FIRST VIEWPORT:
 - The header has the logo and name on the left, and Apps and Support & privacy on the right. Both show on phones.
-- A lockup: the large wireframe (outline-only) logo on the left, "Really / Cool / Apps" stacked one word per line on the right, then the line "Apps for iPhone.", followed by four app chips (2×2 on phones). No claims about data practices, ads, app count or team size.
+- A lockup: the monochrome isometric-stack logo (outline only, fading from the top tile down) on the left, "Really / Cool / Apps" stacked left-aligned on the right, then the line "Why use an app when you could use a really cool app?", followed by four app chips (icon, name, small arrow; 2×2 on phones). No claims about data practices, ads, app count or team size.
 - Below that, four phones fan from a pivot far below the fold and are cut by it.
 
 FORM: centred pitch with a fan below. seed: none (pinned) — the user chose "Number 6 is great and I also think 24 is great… Let's just make it light mode/dark mode."

@@ -1,5 +1,5 @@
-// The published apps. Every fact here comes from the app's own privacy policy,
-// support page or App Store listing; nothing is written for marketing alone.
+// The published apps. Facts stay neutral (device and minimum iOS): no claims about
+// data practices or ads, which can change. Each fact comes from the app's own pages.
 
 export interface Screen {
 	file: string; // file name inside src/assets/screens/<slug>/
@@ -28,11 +28,7 @@ export const apps: App[] = [
 		name: "Pedometer Pro",
 		tagline: "Steps, goals and streaks on iPhone and Apple Watch.",
 		appStoreId: "6813226288",
-		facts: [
-			"iPhone and Apple Watch, iOS 18 or later",
-			"Your activity stays on your devices",
-			"No account, no ads; usage stats only if you opt in",
-		],
+		facts: ["iPhone and Apple Watch", "iOS 18 or later"],
 		colour: { accent: "#2347d6", deep: "#142a7a", tint: "#e4e9fb", card: "#2347d6" },
 		screens: [
 			{
@@ -55,11 +51,7 @@ export const apps: App[] = [
 		name: "Groom Room",
 		tagline: "An appointment book for dog groomers.",
 		appStoreId: "6822161878",
-		facts: [
-			"iPhone, iOS 26 or later",
-			"Records stay on your iPhone and in your own iCloud",
-			"No account, no ads, no tracking",
-		],
+		facts: ["iPhone", "iOS 26 or later"],
 		colour: { accent: "#4d7a5c", deep: "#2f5240", tint: "#e3ece5", card: "#5e8b6d" },
 		screens: [
 			{
@@ -86,11 +78,7 @@ export const apps: App[] = [
 		name: "Health from Home",
 		tagline: "Short movement breaks while you work from home.",
 		appStoreId: "6829136339",
-		facts: [
-			"iPhone, iOS 26 or later",
-			"Everything stays on your iPhone",
-			"No account, no ads, no tracking",
-		],
+		facts: ["iPhone", "iOS 26 or later"],
 		colour: { accent: "#5b43d6", deep: "#3a2a8c", tint: "#ebe7fc", card: "#7058e3" },
 		screens: [
 			{
@@ -118,11 +106,7 @@ export const apps: App[] = [
 		tagline:
 			"Habits that track themselves, from Health, motion and Screen Time.",
 		appStoreId: "6822126752",
-		facts: [
-			"iPhone, iOS 18 or later",
-			"Habit data stays on your iPhone",
-			"No account, no ads, no analytics",
-		],
+		facts: ["iPhone", "iOS 18 or later"],
 		colour: { accent: "#16804f", deep: "#0f5e3a", tint: "#e1f1e8", card: "#1e8a58" },
 		sampleData: true,
 		screens: [

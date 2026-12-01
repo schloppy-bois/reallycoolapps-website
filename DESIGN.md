@@ -135,7 +135,7 @@ components:
 
 **Creative North Star: "The Sky Above the Shelf"**
 
-A quiet, premium product page. Each visit opens under a sky: a pastel dawn in light mode, a starry ink night in dark mode, chosen by the visitor's system setting until they flip the header's sun/moon switch, which their device remembers. Under that sky the real apps are the content. Four phones in real black bezels fan up from a pivot far below the fold, and below them each app gets its own colour-washed sheet of real screens, plain facts and one App Store button. The studio's name is fun; the page carries that lightly through colour and the fanned-card logo, and lets craft carry the rest.
+A quiet, premium product page. Each visit opens under a sky: a pastel dawn in light mode, a starry ink night in dark mode, chosen by the visitor's system setting until they flip the header's sun/moon switch, which their device remembers. Under that sky the real apps are the content. Four phones in real black bezels fan up from a pivot far below the fold, and below them each app gets its own colour-washed sheet of real screens, plain facts and one App Store button. The studio's name is fun; the page carries that lightly through the line "Why use an app when you could use a really cool app?" and lets craft carry the rest. The hero opens on a lockup: the isometric stack logo on the left, "Really / Cool / Apps" stacked one word per line on the right, left-aligned. Copy never makes claims about data practices, ads, the number of apps or the team.
 
 Density is calm. One centred pitch, generous section spacing, and type that is heavy and tight only where it is display. Everything else is plain and readable. Atmosphere lives in the hero sky and stops there; the sheets and footer are flat, colour-led surfaces.
 
@@ -145,7 +145,7 @@ The confirmed rejections from the build's taste history are part of the system: 
 - Two first-class themes, Dawn (light) and Night (dark), set on `<html data-theme>` before first paint: the visitor's saved choice, else `prefers-color-scheme`.
 - Real App Store icons and real app screens with sample data; nothing mocked or drawn.
 - One typeface, Bricolage Grotesque, self-hosted, heavy and tight in display, plain in body.
-- Each app carries its own four-colour set (accent, deep, tint, card) that scopes its sheet, button and logo card.
+- Each app carries its own four-colour set (accent, deep, tint, card) that scopes its sheet and button. The logo is monochrome.
 - Pure-CSS phone bezels; flat colour sheets; a dark footer board in both themes.
 
 ## Colors
@@ -197,14 +197,14 @@ At night the sheet's ground is the app accent mixed 16% into Night Sheet Base (n
 - **Brand** (700, 1.125rem, -0.02em): the wordmark beside the logo.
 - **Body** (400, 1.0625rem, 1.55): running text; the hero subline grows fluidly to 1.3rem at 1.45, max 34ch.
 - **Body Small** (0.9375rem): nav links (500), chip names (650), facts, support links.
-- **Label** (0.8125rem): the chip's "App Store" line and the sample-data note.
+- **Label** (0.8125rem): the sample-data note.
 
 ### Named Rules
 **The Heavy Only at the Top Rule.** Weights above 650 and negative tracking belong to headings and the wordmark. Body, facts and labels stay at regular weight with default tracking.
 
 ## Layout
 
-A centred, single-column page with a 80rem content cap (88rem for the footer) and a fluid side gutter (edge). The hero is centred: header bar, pitch, a row of four app chips (2 by 2 below 64rem, one row of four above), then the phone fan, cut by a soft fade into Paper so the page invites a scroll. Below, "A closer look" stacks the four app sheets with fluid gaps of 1 to 2rem. On wide screens (64rem and up) each sheet splits into an about column (18 to 22rem) and a row of screens up to 15rem each; on narrower screens the screens become a horizontal, snap-aligned scroller that bleeds to the viewport edges.
+A centred, single-column page with a 80rem content cap (88rem for the footer) and a fluid side gutter (edge). The hero is centred: header bar, the logo lockup and one line of copy, a row of four app chips (2 by 2 below 64rem, one row of four above), then the phone fan, cut by a soft fade into Paper so the page invites a scroll. Below, "A closer look" stacks the four app sheets with fluid gaps of 1 to 2rem. On wide screens (64rem and up) each sheet splits into an about column (18 to 22rem) and a row of screens up to 15rem each; on narrower screens the screens become a horizontal, snap-aligned scroller that bleeds to the viewport edges.
 
 The fan uses four phones at 27% width rotated -24, -8, 8 and 24 degrees about a pivot at 190% of their height; under 48rem they grow to 38% and narrow to -17, -5.5, 5.5 and 17 degrees.
 
@@ -224,7 +224,7 @@ Mostly flat. Depth comes from the sky behind the hero and from the physical obje
 
 ## Shapes
 
-Soft and device-true. App icons use the iOS squircle proportion (22.5% radius) everywhere they appear. Bezels and screens use elliptical radii (14% / 6.5% and 13% / 6%) so they scale with the device rather than with the viewport. Sheets round fluidly from 1 to 1.75rem; chips use 14px; the App Store button is a full pill. Borders are 1px hairlines only. The logo is three rounded cards (rx 4 in a 32 grid) fanned at -14, -4 and 8 degrees in HabitFlow, Health from Home and Pedometer Pro card colours.
+Soft and device-true. App icons use the iOS squircle proportion (22.5% radius) everywhere they appear. Bezels and screens use elliptical radii (14% / 6.5% and 13% / 6%) so they scale with the device rather than with the viewport. Sheets round fluidly from 1 to 1.75rem; chips use 14px; the App Store button is a full pill. Borders are 1px hairlines only. The logo is three rounded tiles (rx 22 on a 100 unit tile) stacked in isometric projection, outlined in the text colour and fading from the top tile down (opacity 1, 0.62, 0.34). It has no fills and no construction lines. The hero mark is a 2.4px line and the header mark a 1.4px line, both non-scaling.
 
 ## Components
 
@@ -235,7 +235,7 @@ Confident and quiet: one per app, never more.
 - **Hover / Focus:** hover swaps to the app's deep (at Night, accent mixed 80% with white); active nudges down 1px; the focus ring takes the app's deep.
 
 ### Chips (app chips)
-- **Style:** frosted glass (white at 70% in Dawn, 7% at Night, 10px backdrop blur) with a 1px ink hairline at 14%, the real App Store icon at 2.5rem, the app name and a small "App Store" label with arrow.
+- **Style:** frosted glass (white at 70% in Dawn, 7% at Night, 10px backdrop blur) with a 1px ink hairline at 14%, the real App Store icon at 2.25rem, the app name and a small arrow that nudges up-right on hover. The link's accessible name adds ", on the App Store".
 - **State:** hover darkens the border to 40% ink and lifts 1px on the shared ease-out.
 
 ### Cards / Containers (app sheets)
@@ -243,7 +243,7 @@ Confident and quiet: one per app, never more.
 - **Background:** the app's tint in Dawn; accent-into-ink with an accent border at Night.
 - **Shadow Strategy:** none (see Elevation).
 - **Border:** Night only.
-- **Internal Padding:** fluid 1.5 to 3rem by edge. Facts are a hairline-ruled list; secondary links sit below the button, separated by middle dots.
+- **Internal Padding:** fluid 1.5 to 3rem by edge. Facts are a hairline-ruled list of neutral details only (device, minimum iOS); secondary links sit below the button, separated by middle dots.
 
 ### Navigation
 Header bar with the logo and wordmark on the left and two text links on the right, kept on phones. Links are Slate at 500 weight, darken to Ink on hover, no underline. A 1px hairline closes the bar.
@@ -252,7 +252,7 @@ Header bar with the logo and wordmark on the left and two text links on the righ
 Four pure-CSS black bezels holding each app's first real screen, dealt from a pivot below the fold and dissolved into Paper by a gradient rather than a hard cut. Screens are real captures with sample data; the Dynamic Island is painted out so every device reads the same.
 
 ### Footer Board
-A dark board in both themes (near-black ink by day, deeper night-board at night with a white hairline on top), listing every app's support, privacy and terms links under its icon, the contact address and a colophon that states "No cookies, no trackers."
+A dark board in both themes (near-black ink by day, deeper night-board at night with a white hairline on top), listing every app's support, privacy and terms links under its icon, the contact address and a copyright colophon.
 
 ## Do's and Don'ts
 
