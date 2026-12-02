@@ -135,7 +135,7 @@ components:
 
 **Creative North Star: "The Sky Above the Shelf"**
 
-A quiet, premium product page. Each visit opens under a sky: a pastel dawn in light mode, a starry ink night in dark mode, chosen by the visitor's system setting until they flip the header's sun/moon switch, which their device remembers. Under that sky the real apps are the content. Four phones in real black bezels fan up from a pivot far below the fold, and below them each app gets its own colour-washed sheet of real screens, plain facts and one App Store button. The studio's name is fun; the page carries that lightly through the line "Why use an app when you could use a really cool app?" and lets craft carry the rest. The hero opens on a lockup: the isometric stack logo on the left, "Really / Cool / Apps" stacked one word per line on the right, left-aligned. Copy never makes claims about data practices, ads, the number of apps or the team.
+A quiet, premium product page. Each visit opens under a sky: a pastel dawn in light mode, a starry ink night in dark mode, chosen by the visitor's system setting until they flip the header's sun/moon switch, which their device remembers. Under that sky the real apps are the content. Four phones in real black bezels fan up from a pivot far below the fold, and below them each app gets its own colour-washed sheet of real screens, plain facts and one App Store button. The studio's name is fun; the page carries that lightly through the line "Why use an app when you could use a really cool app?" and lets craft carry the rest. The hero opens on the name set as one centred block: "Really Cool" over a big "Apps", each line sized so both run the same width, kept wide and short so the phone fan stays in the first view. Copy never makes claims about data practices, ads, the number of apps or the team.
 
 Density is calm. One centred pitch, generous section spacing, and type that is heavy and tight only where it is display. Everything else is plain and readable. Atmosphere lives in the hero sky and stops there; the sheets and footer are flat, colour-led surfaces.
 
@@ -204,7 +204,7 @@ At night the sheet's ground is the app accent mixed 16% into Night Sheet Base (n
 
 ## Layout
 
-A centred, single-column page with a 80rem content cap (88rem for the footer) and a fluid side gutter (edge). The hero is centred: header bar, the logo lockup and one line of copy, a row of four app chips (2 by 2 below 64rem, one row of four above), then the phone fan, cut by a soft fade into Paper so the page invites a scroll. Below, "A closer look" stacks the four app sheets with fluid gaps of 1 to 2rem. On wide screens (64rem and up) each sheet splits into an about column (18 to 22rem) and a row of screens up to 15rem each; on narrower screens the screens become a horizontal, snap-aligned scroller that bleeds to the viewport edges.
+A centred, single-column page with a 80rem content cap (88rem for the footer) and a fluid side gutter (edge). The hero is centred: header bar, the name block and one line of copy, a row of four app chips (2 by 2 below 64rem, one row of four above), then the phone fan, cut by a soft fade into Paper so the page invites a scroll. Below, "A closer look" stacks the four app sheets with fluid gaps of 1 to 2rem. On wide screens (64rem and up) each sheet splits into an about column (18 to 22rem) and a row of screens up to 15rem each; on narrower screens the screens become a horizontal, snap-aligned scroller that bleeds to the viewport edges.
 
 The fan uses four phones at 27% width rotated -24, -8, 8 and 24 degrees about a pivot at 190% of their height; under 48rem they grow to 38% and narrow to -17, -5.5, 5.5 and 17 degrees.
 
@@ -224,7 +224,7 @@ Mostly flat. Depth comes from the sky behind the hero and from the physical obje
 
 ## Shapes
 
-Soft and device-true. App icons use the iOS squircle proportion (22.5% radius) everywhere they appear. Bezels and screens use elliptical radii (14% / 6.5% and 13% / 6%) so they scale with the device rather than with the viewport. Sheets round fluidly from 1 to 1.75rem; chips use 14px; the App Store button is a full pill. Borders are 1px hairlines only. The logo is three rounded tiles (rx 22 on a 100 unit tile) stacked in isometric projection, outlined in the text colour and fading from the top tile down (opacity 1, 0.62, 0.34). It has no fills and no construction lines. The hero mark is a 2.4px line and the header mark a 1.4px line, both non-scaling.
+Soft and device-true. App icons use the iOS squircle proportion (22.5% radius) everywhere they appear. Bezels and screens use elliptical radii (14% / 6.5% and 13% / 6%) so they scale with the device rather than with the viewport. Sheets round fluidly from 1 to 1.75rem; chips use 14px; the App Store button is a full pill. Borders are 1px hairlines only. The logo is three rounded tiles (rx 22 on a 100 unit tile) stacked in isometric projection, outlined in the text colour and fading from the top tile down (opacity 1, 0.62, 0.34). It has no fills and no construction lines. It appears in the header (a 1.4px non-scaling line) and as the favicon, not in the hero.
 
 ## Components
 

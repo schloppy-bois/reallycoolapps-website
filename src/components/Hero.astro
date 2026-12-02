@@ -1,11 +1,11 @@
 ---
-// Front page hero: header, a centred pitch with each app's App Store link, and
+// Front page hero: header, a centred pitch (the name as one fitted block, the line, each
+// app's App Store link), and
 // all four apps fanned on phones below, cut by the fold so the page invites a scroll.
 // Light mode sits on a pastel dawn gradient; dark mode on a starry night sky.
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { appStoreUrl, apps } from "../data/apps.ts";
-import LogoWire from "./LogoWire.astro";
 import SiteHeader from "./SiteHeader.astro";
 
 const icons = import.meta.glob<{ default: ImageMetadata }>("../assets/icons/*.png", { eager: true });
@@ -26,8 +26,7 @@ const phones = apps.map((app) => {
 	<div class="stage-wrap">
 		<div class="pitch">
 			<div class="lockup">
-				<LogoWire class="mark" />
-				<h1><span>Really</span> <span>Cool</span> <span>Apps</span></h1>
+				<h1><span class="w-top">Really Cool</span> <span class="w-apps">Apps</span></h1>
 			</div>
 			<p class="sub">Why use an app when you could use a really cool app?</p>
 			<ul class="chips" aria-label="Get the apps on the App Store">
@@ -123,41 +122,46 @@ const phones = apps.map((app) => {
 		width: 100%;
 		max-width: 80rem;
 		margin: 0 auto;
-		padding: clamp(2rem, 1rem + 3vw, 3.25rem) var(--edge) 0;
+		padding: clamp(1.5rem, 0.75rem + 2vw, 2.25rem) var(--edge) 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		justify-items: center;
-		gap: clamp(2rem, 1rem + 2.5vw, 3rem);
+		gap: clamp(1.5rem, 0.75rem + 2vw, 2.25rem);
 		text-align: center;
 	}
 
-	/* Lockup: the wireframe mark on the left, the name stacked one word per line. */
+	/* The name as one centred block: "Really Cool" over a big "Apps", each line sized so
+	   both run the same width (multipliers: 100 / the line's width at 100px in
+	   Bricolage 760, -0.045em). Two lines keep it wide and short, so the phones stay in view. */
 	.lockup {
-		--word: clamp(2.6rem, 1.2rem + 5.6vw, 5.4rem);
 		display: flex;
-		align-items: center;
 		justify-content: center;
-		gap: clamp(0.9rem, 0.4rem + 2vw, 2rem);
 	}
-	.lockup :global(.mark) {
-		flex: none;
-		width: calc(var(--word) * 3.1);
-		color: var(--ink);
+	.pitch {
+		--w: clamp(15rem, 4rem + 66vw, 31rem);
 	}
-
 	h1 {
+		width: var(--w);
 		margin: 0;
 		text-align: left;
-		font-size: var(--word);
 		font-weight: 760;
 		letter-spacing: -0.045em;
-		line-height: 0.9;
+		line-height: 0.82;
 	}
 	h1 span {
 		display: block;
+		white-space: nowrap;
+	}
+	.w-top {
+		font-size: calc(var(--w) * 0.2026);
+		line-height: 0.98;
+	}
+	.w-apps {
+		font-size: calc(var(--w) * 0.4223);
 	}
 	.sub {
-		margin: 1.25rem auto 0;
+		/* Clears the descenders of the big "Apps", which scale with the name. */
+		margin: max(1.25rem, calc(var(--w) * 0.075)) auto 0;
 		max-width: 52ch;
 		text-wrap: balance;
 		font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3rem);
@@ -286,6 +290,7 @@ const phones = apps.map((app) => {
 			max-width: none;
 		}
 	}
+
 
 	@media (max-width: 30rem) {
 		.chips a {

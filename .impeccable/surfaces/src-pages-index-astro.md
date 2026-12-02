@@ -46,7 +46,7 @@ STORY: the visitor reads the pitch, taps an app chip to reach the App Store, or 
 
 FIRST VIEWPORT:
 - The header has the logo and name on the left, and Apps and Support & privacy on the right. Both show on phones.
-- A lockup: the monochrome isometric-stack logo (outline only, fading from the top tile down) on the left, "Really / Cool / Apps" stacked left-aligned on the right, then the line "Why use an app when you could use a really cool app?", followed by four app chips (icon, name, small arrow; 2×2 on phones). No claims about data practices, ads, app count or team size.
+- The name as one centred block: "Really Cool" over a big "Apps", both lines fitted to the same width, then the line "Why use an app when you could use a really cool app?" The logo lives in the header only., followed by four app chips (icon, name, small arrow; 2×2 on phones). No claims about data practices, ads, app count or team size.
 - Below that, four phones fan from a pivot far below the fold and are cut by it.
 
 FORM: centred pitch with a fan below. seed: none (pinned) — the user chose "Number 6 is great and I also think 24 is great… Let's just make it light mode/dark mode."
