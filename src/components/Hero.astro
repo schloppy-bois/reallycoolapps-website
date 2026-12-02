@@ -130,9 +130,12 @@ const phones = apps.map((app) => {
 		text-align: center;
 	}
 
-	/* The name as one centred block: "Really Cool" over a big "Apps", each line sized so
-	   both run the same width (multipliers: 100 / the line's width at 100px in
-	   Bricolage 760, -0.045em). Two lines keep it wide and short, so the phones stay in view. */
+	/* The name as one centred block: "Really Cool" over a big "Apps". Each line is fitted
+	   by its ink, not its advance, so both lines' letter edges land exactly on the
+	   block's edges and the block reads centred. Measured at 100px in Bricolage 760 with
+	   -0.045em tracking: "Really Cool" ink 7.07 to 491.75, "Apps" ink 1.56 to 238.42.
+	   size = 100 / ink width; indent = -(ink start / ink width), both times --w.
+	   Tracking sits on each line so it scales with that line's own size. */
 	.lockup {
 		display: flex;
 		justify-content: center;
@@ -145,19 +148,21 @@ const phones = apps.map((app) => {
 		margin: 0;
 		text-align: left;
 		font-weight: 760;
-		letter-spacing: -0.045em;
 		line-height: 0.82;
 	}
 	h1 span {
 		display: block;
 		white-space: nowrap;
+		letter-spacing: -0.045em;
 	}
 	.w-top {
-		font-size: calc(var(--w) * 0.2026);
+		font-size: calc(var(--w) * 0.20632);
+		text-indent: calc(var(--w) * -0.014587);
 		line-height: 0.98;
 	}
 	.w-apps {
-		font-size: calc(var(--w) * 0.4223);
+		font-size: calc(var(--w) * 0.42219);
+		text-indent: calc(var(--w) * -0.006586);
 	}
 	.sub {
 		/* Clears the descenders of the big "Apps", which scale with the name. */
