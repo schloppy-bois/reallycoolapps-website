@@ -42,7 +42,7 @@ OWN-WORLD:
 - **Type:** Bricolage Grotesque, heavy and tight in display, plain in body.
 - **Logo:** three tiles stacked in isometric projection, monochrome outline.
 
-STORY: the visitor reads the pitch, taps an app chip to reach the App Store, or scrolls to "A closer look". There they find every screen, three facts, GET, and Support and Privacy links per app. The footer lists all support and legal links.
+STORY: the visitor reads the pitch, taps an app chip to reach the App Store, or scrolls to "Our Apps". There they find every screen, three facts, GET, and Support and Privacy links per app. The footer lists all support and legal links.
 
 FIRST VIEWPORT:
 - The header has the logo and name on the left, and Apps and Support & privacy on the right. Both show on phones.

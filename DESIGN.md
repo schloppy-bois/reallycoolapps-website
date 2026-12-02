@@ -192,7 +192,7 @@ At night the sheet's ground is the app accent mixed 16% into Night Sheet Base (n
 
 ### Hierarchy
 - **Display** (720, fluid 2.4 to 4.6rem, 0.98): the hero pitch only, centred, max 18ch.
-- **Headline** (750, fluid 1.75 to 2.5rem, 1): section titles ("A closer look", the footer title) and app names in sheets.
+- **Headline** (750, fluid 1.75 to 2.5rem, 1): section titles ("Our Apps", the footer title) and app names in sheets.
 - **Title** (400, 1.25rem, 1.35): app taglines (max 30ch) and the footer contact line; at 750 and -0.02em for footer app names.
 - **Brand** (700, 1.125rem, -0.02em): the wordmark beside the logo.
 - **Body** (400, 1.0625rem, 1.55): running text; the hero subline grows fluidly to 1.3rem at 1.45, max 34ch.
@@ -204,7 +204,7 @@ At night the sheet's ground is the app accent mixed 16% into Night Sheet Base (n
 
 ## Layout
 
-A centred, single-column page with a 80rem content cap (88rem for the footer) and a fluid side gutter (edge). The hero is centred: header bar, the name block and one line of copy, a row of four app chips (2 by 2 below 64rem, one row of four above), then the phone fan, cut by a soft fade into Paper so the page invites a scroll. Below, "A closer look" stacks the four app sheets with fluid gaps of 1 to 2rem. On wide screens (64rem and up) each sheet splits into an about column (18 to 22rem) and a row of screens up to 15rem each; on narrower screens the screens become a horizontal, snap-aligned scroller that bleeds to the viewport edges.
+A centred, single-column page with a 80rem content cap (88rem for the footer) and a fluid side gutter (edge). The hero is centred: header bar, the name block and one line of copy, a row of four app chips (2 by 2 below 64rem, one row of four above), then the phone fan, cut by a soft fade into Paper so the page invites a scroll. Below, "Our Apps" stacks the four app sheets with fluid gaps of 1 to 2rem. On wide screens (64rem and up) each sheet splits into an about column (18 to 22rem) and a row of screens up to 15rem each; on narrower screens the screens become a horizontal, snap-aligned scroller that bleeds to the viewport edges.
 
 The fan uses four phones at 27% width rotated -24, -8, 8 and 24 degrees about a pivot at 190% of their height; under 48rem they grow to 38% and narrow to -17, -5.5, 5.5 and 17 degrees.
 
