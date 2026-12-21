@@ -4,7 +4,9 @@
     "page": "support",
     "title": "Pedometer Pro support",
     "source": "smallpotatoes-collab/pedometer-pro-support@82e7d36 index.html",
-    "changes": []
+    "changes": [
+      "December 20, 2026. Version 1.3 adds banner ads, ad privacy options, a one-time purchase, a protected week cache and independent Watch widget refresh."
+    ]
   },
   {
     "slug": "pedometer-pro",
@@ -12,7 +14,8 @@
     "title": "Privacy Policy",
     "source": "smallpotatoes-collab/pedometer-pro-support@82e7d36 privacy.html",
     "changes": [
-      "\"This support website\": GitHub Pages hosting sentences replaced with Vercel equivalents"
+      "\"This support website\": GitHub Pages hosting sentences replaced with Vercel equivalents",
+      "December 20, 2026. Version 1.3 adds banner ads, ad privacy options, a one-time purchase, a protected week cache and independent Watch widget refresh."
     ]
   },
   {
